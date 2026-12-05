@@ -4,5 +4,6 @@ out/
 .superpowers/
 __pycache__/
 *.pyc
+public/sky_high.mp3
 .DS_Store
 *.log

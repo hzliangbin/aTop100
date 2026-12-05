@@ -1,4 +1,10 @@
-import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  interpolate,
+  staticFile,
+} from "remotion";
 import rawData from "./data/top100.json";
 import { Outro } from "./components/Outro";
 import { RankPage } from "./components/RankPage";
@@ -45,6 +51,15 @@ export const Top100Video = () => (
       <Outro data={data} />
     </Sequence>
 
-    <Audio src={staticFile("bgm.wav")} volume={0.5} />
+    <Audio
+      src={staticFile("sky_high.mp3")}
+      startFrom={17 * 30}
+      volume={(frame) =>
+        interpolate(frame, [0, 30, 1740, 1800], [0, 0.15, 0.15, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      }
+    />
   </AbsoluteFill>
 );
