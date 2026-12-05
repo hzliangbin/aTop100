@@ -118,6 +118,7 @@ export const RankPage = ({
           frame: Math.max(0, frame - 14 - revealIndex * 3),
           config: { damping: 200, mass: 0.6 },
         });
+        const reveal = Math.max(0, Math.min(1, appear));
         const barPct = barWidthPct(stock.amount, globalMaxAmount);
 
         return (
@@ -129,8 +130,8 @@ export const RankPage = ({
               height: 120,
               alignItems: "center",
               borderBottom: `1px solid ${theme.divider}`,
-              opacity: appear,
-              transform: `translateY(${(1 - appear) * 30}px)`,
+              transform: `translateX(${(1 - reveal) * -80}px)`,
+              clipPath: `inset(0 ${(1 - reveal) * 100}% 0 0)`,
             }}
           >
             <div
