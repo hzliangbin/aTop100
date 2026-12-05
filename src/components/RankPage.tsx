@@ -2,9 +2,7 @@ import {
   AbsoluteFill,
   Easing,
   interpolate,
-  spring,
   useCurrentFrame,
-  useVideoConfig,
 } from "remotion";
 import {
   barWidthPct,
@@ -24,14 +22,15 @@ export const RankPage = ({
   date,
   globalMaxAmount,
   pageFrames,
+  slowReveal,
 }: {
   page: Page;
   date: string;
   globalMaxAmount: number;
   pageFrames: number;
+  slowReveal: boolean;
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
 
   const rollIn = interpolate(frame, [0, PAGE_OVERLAP], [0, 1], {
     easing: Easing.inOut(Easing.cubic),
@@ -115,12 +114,19 @@ export const RankPage = ({
 
       {page.stocks.map((stock, index) => {
         const revealIndex = rowRevealIndex(index, page.stocks.length);
-        const appear = spring({
-          fps,
-          frame: Math.max(0, frame - 14 - revealIndex * 3),
-          config: { damping: 200, mass: 0.6 },
-        });
-        const reveal = Math.max(0, Math.min(1, appear));
+        const revealFrames = slowReveal ? 30 : 18;
+        const staggerFrames = slowReveal ? 5 : 3;
+        const revealStart = 14 + revealIndex * staggerFrames;
+        const reveal = interpolate(
+          frame,
+          [revealStart, revealStart + revealFrames],
+          [0, 1],
+          {
+            easing: Easing.out(Easing.cubic),
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          },
+        );
         const barPct = barWidthPct(stock.amount, globalMaxAmount);
 
         return (

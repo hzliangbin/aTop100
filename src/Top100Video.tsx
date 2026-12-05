@@ -41,6 +41,7 @@ export const Top100Video = () => (
           date={data.date}
           globalMaxAmount={globalMaxAmount}
           pageFrames={pageDuration(index)}
+          slowReveal={index >= 8}
         />
       </Sequence>
     ))}
