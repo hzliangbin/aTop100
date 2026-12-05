@@ -1,0 +1,3 @@
+# Only needed by the optional offline BGM synthesizer (scripts/make_bgm.py).
+# The CSV -> JSON -> MP4 pipeline itself uses the Python standard library.
+numpy>=2.0

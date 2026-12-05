@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.build_data import build
 
-CSV = ROOT / "wind_a_top100_amount_20261204.csv"
+CSV = ROOT / "data" / "wind_a_top100_amount_20261204.csv"
 
 
 class BuildDataTest(unittest.TestCase):
