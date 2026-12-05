@@ -6,7 +6,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { changeColor, formatAmount, formatChange } from "../format";
+import {
+  barWidthPct,
+  changeColor,
+  formatAmount,
+  formatChange,
+} from "../format";
 import { MONO_FONT, theme } from "../theme";
 import type { Page } from "../types";
 import { PAGE_FRAMES, PAGE_OVERLAP } from "../timeline";
@@ -101,7 +106,12 @@ export const RankPage = ({
       >
         <div>排名</div>
         <div>简称</div>
-        <div>成交额(亿元)</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <div>成交额(亿元)</div>
+          <div style={{ fontSize: 18, color: theme.muted, opacity: 0.85 }}>
+            横条：第1名 = 100%
+          </div>
+        </div>
         <div style={{ textAlign: "right" }}>涨跌幅</div>
       </div>
 
@@ -111,7 +121,7 @@ export const RankPage = ({
           frame: Math.max(0, frame - 14 - index * 3),
           config: { damping: 200, mass: 0.6 },
         });
-        const barPct = (stock.amount / globalMaxAmount) * 100;
+        const barPct = barWidthPct(stock.amount, globalMaxAmount);
 
         return (
           <div
@@ -165,10 +175,13 @@ export const RankPage = ({
               </div>
               <div
                 style={{
-                  marginTop: 8,
-                  height: 6,
-                  borderRadius: 3,
-                  background: theme.panel,
+                  marginTop: 10,
+                  height: 12,
+                  borderRadius: 6,
+                  background: "#1B2436",
+                  backgroundImage:
+                    "linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px)",
+                  backgroundSize: "25% 100%",
                   overflow: "hidden",
                 }}
               >
@@ -176,8 +189,10 @@ export const RankPage = ({
                   style={{
                     width: `${barPct}%`,
                     height: "100%",
-                    background: theme.bar,
-                    borderRadius: 3,
+                    borderRadius: 6,
+                    background:
+                      "linear-gradient(90deg, #2F81F7 0%, #6AB0FF 100%)",
+                    boxShadow: "0 0 12px rgba(47,129,247,0.5)",
                   }}
                 />
               </div>

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { changeColor, formatAmount, formatChange, rangeLabel } from "../src/format";
+import {
+  barWidthPct,
+  changeColor,
+  formatAmount,
+  formatChange,
+  rangeLabel,
+} from "../src/format";
 import { INTRO_FRAMES, PAGE_FRAMES, pageStartFrame } from "../src/timeline";
 
 describe("formatAmount", () => {
@@ -28,6 +34,14 @@ describe("changeColor", () => {
 describe("rangeLabel", () => {
   it("uses en dash", () => {
     expect(rangeLabel(91, 100)).toBe("91–100");
+  });
+});
+
+describe("barWidthPct", () => {
+  it("scales every stock against the top stock at 100%", () => {
+    expect(barWidthPct(252.9746, 252.9746)).toBeCloseTo(100, 6);
+    expect(barWidthPct(36.5, 252.9746)).toBeCloseTo(14.428, 3);
+    expect(barWidthPct(0, 252.9746)).toBe(0);
   });
 });
 

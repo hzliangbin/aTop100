@@ -8,3 +8,6 @@ export const changeColor = (n: number): string =>
 
 export const rangeLabel = (lower: number, upper: number): string =>
   `${lower}–${upper}`;
+
+export const barWidthPct = (amount: number, maxAmount: number): number =>
+  maxAmount > 0 ? (amount / maxAmount) * 100 : 0;
