@@ -1,4 +1,4 @@
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import rawData from "./data/top100.json";
 import { Outro } from "./components/Outro";
 import { RankPage } from "./components/RankPage";
@@ -44,5 +44,7 @@ export const Top100Video = () => (
     >
       <Outro data={data} />
     </Sequence>
+
+    <Audio src={staticFile("bgm.wav")} volume={0.14} />
   </AbsoluteFill>
 );
