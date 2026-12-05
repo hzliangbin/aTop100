@@ -15,7 +15,7 @@ import {
 } from "../format";
 import { MONO_FONT, theme } from "../theme";
 import type { Page } from "../types";
-import { PAGE_FRAMES, PAGE_OVERLAP } from "../timeline";
+import { PAGE_OVERLAP } from "../timeline";
 
 const COLUMNS = "110px 300px 1fr 190px";
 
@@ -23,10 +23,12 @@ export const RankPage = ({
   page,
   date,
   globalMaxAmount,
+  pageFrames,
 }: {
   page: Page;
   date: string;
   globalMaxAmount: number;
+  pageFrames: number;
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -38,7 +40,7 @@ export const RankPage = ({
   });
   const rollOut = interpolate(
     frame,
-    [PAGE_FRAMES, PAGE_FRAMES + PAGE_OVERLAP],
+    [pageFrames, pageFrames + PAGE_OVERLAP],
     [0, 1],
     {
       easing: Easing.inOut(Easing.cubic),

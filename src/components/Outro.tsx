@@ -52,7 +52,7 @@ export const Outro = ({ data }: { data: Top100Data }) => {
       </div>
       <div
         style={{
-          marginTop: 44,
+          marginTop: 28,
           fontSize: 20,
           color: theme.muted,
           letterSpacing: 1,
@@ -62,7 +62,7 @@ export const Outro = ({ data }: { data: Top100Data }) => {
       </div>
       <div
         style={{
-          marginTop: 8,
+          marginTop: 6,
           fontSize: 18,
           color: theme.muted,
           letterSpacing: 1,

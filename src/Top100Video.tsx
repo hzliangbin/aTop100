@@ -13,8 +13,8 @@ import { FONT, theme } from "./theme";
 import {
   INTRO_FRAMES,
   OUTRO_FRAMES,
-  PAGE_FRAMES,
   PAGE_OVERLAP,
+  pageDuration,
   pageStartFrame,
 } from "./timeline";
 import type { Top100Data } from "./types";
@@ -34,12 +34,13 @@ export const Top100Video = () => (
       <Sequence
         key={page.rangeLabel}
         from={pageStartFrame(index) - PAGE_OVERLAP}
-        durationInFrames={PAGE_FRAMES + PAGE_OVERLAP}
+        durationInFrames={pageDuration(index) + PAGE_OVERLAP}
       >
         <RankPage
           page={page}
           date={data.date}
           globalMaxAmount={globalMaxAmount}
+          pageFrames={pageDuration(index)}
         />
       </Sequence>
     ))}

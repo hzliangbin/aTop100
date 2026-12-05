@@ -66,7 +66,7 @@ export const TitleCard = ({ data }: { data: Top100Data }) => {
   const { fps } = useVideoConfig();
   const title = spring({
     fps,
-    frame: Math.max(0, frame - 8),
+    frame: Math.max(0, frame - 4),
     config: { damping: 200 },
   });
   const rollOut = interpolate(
@@ -166,17 +166,17 @@ export const TitleCard = ({ data }: { data: Top100Data }) => {
           <Stat
             label="合计成交额"
             value={`${formatAmount(data.totalAmount)} 亿元`}
-            delay={30}
+            delay={16}
           />
           <Stat
             label="上涨 / 下跌"
             value={`${data.upCount} / ${data.downCount}`}
-            delay={36}
+            delay={22}
           />
           <Stat
             label="Top10 占比"
             value={`${data.top10Share.toFixed(1)}%`}
-            delay={42}
+            delay={28}
           />
         </div>
       </div>

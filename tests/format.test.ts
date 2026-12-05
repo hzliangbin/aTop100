@@ -7,7 +7,13 @@ import {
   rangeLabel,
   rowRevealIndex,
 } from "../src/format";
-import { INTRO_FRAMES, PAGE_FRAMES, pageStartFrame } from "../src/timeline";
+import {
+  INTRO_FRAMES,
+  OUTRO_FRAMES,
+  PAGE_DURATIONS,
+  TOTAL_FRAMES,
+  pageStartFrame,
+} from "../src/timeline";
 
 describe("formatAmount", () => {
   it("keeps two decimals", () => {
@@ -54,10 +60,20 @@ describe("rowRevealIndex", () => {
 });
 
 describe("timeline", () => {
-  it("maps pages to frames", () => {
-    expect(INTRO_FRAMES).toBe(120);
-    expect(PAGE_FRAMES).toBe(150);
-    expect(pageStartFrame(0)).toBe(120);
-    expect(pageStartFrame(9)).toBe(1470);
+  it("uses a ramped schedule and keeps 60 seconds", () => {
+    expect(INTRO_FRAMES).toBe(90);
+    expect(OUTRO_FRAMES).toBe(60);
+    expect(PAGE_DURATIONS).toEqual([
+      120, 120, 120, 120, 120, 150, 150, 210, 240, 300,
+    ]);
+    expect(pageStartFrame(0)).toBe(90);
+    expect(pageStartFrame(9)).toBe(1440);
+    expect(pageStartFrame(10)).toBe(1740);
+    expect(
+      INTRO_FRAMES +
+        PAGE_DURATIONS.reduce((sum, duration) => sum + duration, 0) +
+        OUTRO_FRAMES,
+    ).toBe(TOTAL_FRAMES);
+    expect(TOTAL_FRAMES).toBe(1800);
   });
 });
