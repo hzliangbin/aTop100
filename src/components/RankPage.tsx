@@ -142,6 +142,7 @@ export const RankPage = ({
               style={{
                 fontSize: 42,
                 fontWeight: 600,
+                color: theme.text,
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
