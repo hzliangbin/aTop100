@@ -2,5 +2,7 @@ node_modules/
 out/
 .remotion/
 .superpowers/
+__pycache__/
+*.pyc
 .DS_Store
 *.log
