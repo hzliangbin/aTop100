@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   AbsoluteFill,
   Easing,
@@ -17,7 +18,7 @@ const Stat = ({
   delay,
 }: {
   label: string;
-  value: string;
+  value: ReactNode;
   delay: number;
 }) => {
   const frame = useCurrentFrame();
@@ -170,7 +171,13 @@ export const TitleCard = ({ data }: { data: Top100Data }) => {
           />
           <Stat
             label="上涨 / 下跌"
-            value={`${data.upCount} / ${data.downCount}`}
+            value={
+              <>
+                <span style={{ color: theme.up }}>{data.upCount}</span>
+                <span style={{ color: theme.muted }}> / </span>
+                <span style={{ color: theme.down }}>{data.downCount}</span>
+              </>
+            }
             delay={22}
           />
           <Stat
