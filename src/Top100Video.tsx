@@ -45,6 +45,6 @@ export const Top100Video = () => (
       <Outro data={data} />
     </Sequence>
 
-    <Audio src={staticFile("bgm.wav")} volume={0.14} />
+    <Audio src={staticFile("bgm.wav")} volume={0.5} />
   </AbsoluteFill>
 );
