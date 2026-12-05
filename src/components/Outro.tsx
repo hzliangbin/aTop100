@@ -50,16 +50,6 @@ export const Outro = ({ data }: { data: Top100Data }) => {
       >
         仅作数据展示
       </div>
-      <div
-        style={{
-          marginTop: 44,
-          fontSize: 20,
-          color: theme.muted,
-          letterSpacing: 1,
-        }}
-      >
-        Music: Elektronomia - Sky High [NCS Release]
-      </div>
     </AbsoluteFill>
   );
 };

@@ -11,6 +11,7 @@ import {
   changeColor,
   formatAmount,
   formatChange,
+  rowRevealIndex,
 } from "../format";
 import { MONO_FONT, theme } from "../theme";
 import type { Page } from "../types";
@@ -106,19 +107,15 @@ export const RankPage = ({
       >
         <div>排名</div>
         <div>简称</div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          <div>成交额(亿元)</div>
-          <div style={{ fontSize: 18, color: theme.muted, opacity: 0.85 }}>
-            横条：第1名 = 100%
-          </div>
-        </div>
+        <div>成交额(亿元)</div>
         <div style={{ textAlign: "right" }}>涨跌幅</div>
       </div>
 
       {page.stocks.map((stock, index) => {
+        const revealIndex = rowRevealIndex(index, page.stocks.length);
         const appear = spring({
           fps,
-          frame: Math.max(0, frame - 14 - index * 3),
+          frame: Math.max(0, frame - 14 - revealIndex * 3),
           config: { damping: 200, mass: 0.6 },
         });
         const barPct = barWidthPct(stock.amount, globalMaxAmount);

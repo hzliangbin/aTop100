@@ -5,6 +5,7 @@ import {
   formatAmount,
   formatChange,
   rangeLabel,
+  rowRevealIndex,
 } from "../src/format";
 import { INTRO_FRAMES, PAGE_FRAMES, pageStartFrame } from "../src/timeline";
 
@@ -42,6 +43,13 @@ describe("barWidthPct", () => {
     expect(barWidthPct(252.9746, 252.9746)).toBeCloseTo(100, 6);
     expect(barWidthPct(36.5, 252.9746)).toBeCloseTo(14.428, 3);
     expect(barWidthPct(0, 252.9746)).toBe(0);
+  });
+});
+
+describe("rowRevealIndex", () => {
+  it("reveals the lowest-ranked row first and the top row last", () => {
+    expect(rowRevealIndex(0, 10)).toBe(9);
+    expect(rowRevealIndex(9, 10)).toBe(0);
   });
 });
 

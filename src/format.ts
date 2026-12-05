@@ -11,3 +11,6 @@ export const rangeLabel = (lower: number, upper: number): string =>
 
 export const barWidthPct = (amount: number, maxAmount: number): number =>
   maxAmount > 0 ? (amount / maxAmount) * 100 : 0;
+
+export const rowRevealIndex = (index: number, count: number): number =>
+  count - 1 - index;
