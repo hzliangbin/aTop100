@@ -34,6 +34,28 @@ make video CSV=data/wind_a_top100_amount_20261204.csv
 make data CSV=data/wind_a_top100_amount_20261204.csv
 ```
 
+同一仓库还包含第二个组合 `ProvinceRace`：1990–2026 各省 A 股上市公司数量
+racing bar + 31 省方格地图，60 秒竖屏。
+
+```bash
+# 只生成 src/data/province_race.json
+make province-data PROVINCE_CSV=data/wind_all_a_shares_20261213.csv AS_OF=2026-12-13
+
+# 生成 JSON + 渲染
+make province-video PROVINCE_CSV=data/wind_all_a_shares_20261213.csv AS_OF=2026-12-13
+```
+
+输出：`out/province_race_YYYYMMDD.mp4`（日期取 `AS_OF`）。
+
+- 输入是 Wind 全 A 股主表（含已退市）：
+  `data/wind_all_a_shares_20261213.csv`，字段
+  `证券代码, 证券简称, 上市日期, 退市日期, 注册地省份`。
+- 该 CSV 已随仓库提交；如换用新的 Wind 导出，可通过 `PROVINCE_CSV=...` 指定。
+- 两个组合共用一个 Remotion entry，因此任何 `npx remotion ...`（studio/still/render）
+  都需要 `src/data/top100.json` 和 `src/data/province_race.json` 同时存在。
+  `make render`、`make province-render`、`make test` 通过 `make json` 先构建两份；
+  直接跑 `npx remotion` 前请先 `make json`。
+
 ## 数据来源
 
 两种方式产出的 CSV 字段完全一致：
@@ -87,8 +109,11 @@ make data CSV=data/wind_a_top100_amount_20261204.csv
 
 ```bash
 make fetch           # 新浪抓取最新交易日数据（可选）
-make video CSV=...   # 构建 JSON + 渲染
-make data CSV=...    # 只构建 JSON
+make json            # 构建两份渲染输入 JSON
+make video CSV=...   # 构建 JSON + 渲染 Top100
+make data CSV=...    # 只构建 Top100 JSON
+make province-video PROVINCE_CSV=... AS_OF=...  # 省份排位赛
+make province-data PROVINCE_CSV=... AS_OF=...   # 只构建省份 JSON
 make test            # Python 测试 + Vitest + TypeScript 类型检查
 make clean           # 删除 out/
 ```
@@ -107,13 +132,18 @@ make test
 data/                       # 输入 CSV（Wind 导出 / 新浪抓取）
 scripts/
   fetch_sina.py             # 可选：抓取最新交易日的成交额榜
-  build_data.py             # CSV -> JSON
-  pipeline.py               # JSON -> MP4
+  build_data.py             # Top100 CSV -> JSON
+  build_province_data.py    # 全 A 股主表 -> 逐年省份计数 JSON
+  pipeline.py               # Top100 JSON -> MP4
+  province_pipeline.py      # 省份 JSON -> MP4
   make_bgm.py               # 可选：离线合成 BGM（默认不使用）
 src/
-  components/               # 标题卡、榜单页、片尾
-  data/top100.json          # 渲染输入（每次构建生成，Git 忽略）
+  components/               # 标题卡、榜单页、片尾、排位赛组件
+  province/                 # 时间轴、排名、柱条、方格地图纯函数
+  data/top100.json          # Top100 渲染输入（每次构建生成，Git 忽略）
+  data/province_race.json   # 省份排位赛渲染输入（Git 忽略）
   Top100Video.tsx           # Remotion 组合
+  ProvinceRace.tsx          # Remotion 组合
 tests/
 out/                        # 渲染产物（Git 忽略）
 public/sky_high.mp3         # 固定 BGM（Git 忽略）

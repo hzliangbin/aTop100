@@ -9,5 +9,6 @@ venv/
 public/sky_high.mp3
 public/*.wav
 src/data/top100.json
+src/data/province_race.json
 .DS_Store
 *.log

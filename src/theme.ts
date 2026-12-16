@@ -11,6 +11,15 @@ export const theme = {
   gold: "#F5C451",
 } as const;
 
+// Douyin overlays the right action bar, top search icon and bottom caption
+// on top of the 1080x1920 frame, so content stays inside this safe area.
+export const SAFE = {
+  top: 168,
+  right: 208,
+  bottom: 240,
+  left: 96,
+} as const;
+
 export const FONT =
   '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
