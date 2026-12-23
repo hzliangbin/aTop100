@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { NevRevealRows } from "../src/components/NevRevealBoard";
+import {
+  NevRevealRows,
+  REVEAL_COLUMNS,
+} from "../src/components/NevRevealBoard";
 import type { RevealRow } from "../src/nev/revealRows";
 
 const row = (over: Partial<RevealRow>): RevealRow => ({
@@ -73,6 +76,11 @@ describe("NevRevealRows", () => {
     );
     expect(fourth).toContain("rgba(242, 244, 248, 1)");
     expect(fourth).not.toContain("rgba(245, 196, 81, 1)");
+  });
+
+  it("leaves room for 3-character province names at full boost", () => {
+    const provinceColumn = Number.parseFloat(REVEAL_COLUMNS.split(" ")[1]);
+    expect(provinceColumn).toBeGreaterThanOrEqual(240);
   });
 
   it("renders nothing for an empty row list", () => {

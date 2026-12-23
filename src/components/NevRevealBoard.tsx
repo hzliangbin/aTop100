@@ -16,7 +16,7 @@ import {
 import { revealRowsAt, type RevealRow } from "../nev/revealRows";
 import type { NevRankingData } from "../nev/types";
 
-export const REVEAL_COLUMNS = "80px 226px 1fr 190px";
+export const REVEAL_COLUMNS = "80px 250px 1fr 190px";
 
 const BLUE_BAR = "linear-gradient(90deg, #2F81F7 0%, #6AB0FF 100%)";
 const GOLD_BAR = "linear-gradient(90deg, #E8B33C 0%, #FFD97A 100%)";
