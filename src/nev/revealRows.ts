@@ -40,7 +40,7 @@ export const revealRowsAt = (
     if (slot > VISIBLE_ROWS) continue;
     const age = time - start;
     const step = stepFrames(province.rank);
-    const appear = easeOutCubic(ramp(age, 0, 4));
+    const appear = easeOutCubic(ramp(age, 0, 2));
     const rise = easeOutCubic(ramp(age, 0, 5));
     const settle = 1 - ramp(age, Math.max(5, step - 12), step - 2);
     rows.push({

@@ -16,7 +16,7 @@ import {
 import { revealRowsAt, type RevealRow } from "../nev/revealRows";
 import type { NevRankingData } from "../nev/types";
 
-export const REVEAL_COLUMNS = "72px 226px 1fr 190px";
+export const REVEAL_COLUMNS = "80px 226px 1fr 190px";
 
 const BLUE_BAR = "linear-gradient(90deg, #2F81F7 0%, #6AB0FF 100%)";
 const GOLD_BAR = "linear-gradient(90deg, #E8B33C 0%, #FFD97A 100%)";
@@ -41,6 +41,8 @@ export const NevRevealRows = ({
     {rows.map((row) => {
       const isTop3 = row.rank <= 3;
       const boost = row.boost;
+      const cover = Math.min(1, boost * 2);
+      const hidden = Number((1 - cover).toFixed(3));
       const rankColor = interpolateColors(boost, [0, 1], [
         isTop3 ? theme.gold : theme.muted,
         theme.gold,
@@ -69,7 +71,7 @@ export const NevRevealRows = ({
             transform: `translateY(${row.position * ROW_HEIGHT + (1 - row.appear) * -14}px)`,
             opacity: row.appear,
             zIndex: row.zIndex,
-            backgroundColor: `rgba(11, 14, 20, ${boost})`,
+            backgroundColor: `rgba(11, 14, 20, ${cover})`,
             backgroundImage: `linear-gradient(90deg, rgba(245,196,81,${(0.18 * boost).toFixed(3)}) 0%, rgba(245,196,81,${(0.04 * boost).toFixed(3)}) 70%, rgba(245,196,81,0) 100%)`,
           }}
         >
@@ -121,7 +123,7 @@ export const NevRevealRows = ({
                 borderRadius: 5,
                 background: "#1B2436",
                 overflow: "hidden",
-                opacity: 1 - boost,
+                opacity: hidden,
               }}
             >
               <div
@@ -138,7 +140,7 @@ export const NevRevealRows = ({
             </div>
           </div>
 
-          <div style={{ paddingLeft: 24, opacity: 1 - boost }}>
+          <div style={{ paddingLeft: 24, opacity: hidden }}>
             <div
               style={{
                 fontFamily: MONO_FONT,

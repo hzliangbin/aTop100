@@ -53,6 +53,13 @@ describe("NevRevealRows", () => {
     expect(boosted.match(/opacity:0/g)?.length).toBeGreaterThanOrEqual(2);
   });
 
+  it("covers the row beneath as soon as the boost starts", () => {
+    const html = renderToStaticMarkup(
+      <NevRevealRows rows={[row({ boost: 0.49 })]} maxRate={100} />,
+    );
+    expect(html).toContain("background-color:rgba(11, 14, 20, 0.98)");
+  });
+
   it("keeps top three gold once settled", () => {
     const first = renderToStaticMarkup(
       <NevRevealRows

@@ -149,3 +149,12 @@ describe("nev reveal rows", () => {
     for (const row of rows) expect(row.boost).toBe(0);
   });
 });
+
+describe("nev reveal pop timing", () => {
+  it("pops the newest row in over 2 frames so it covers the row beneath", () => {
+    const newest = revealRowsAt(23, provinces(31), 31).find(
+      (row) => row.rank === 30,
+    )!;
+    expect(newest.appear).toBeCloseTo(0.875);
+  });
+});
